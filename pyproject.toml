@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wave-assert"
+version = "0.1.0"
+description = "Zero-dependency offline VCD temporal assertion (SVA-style) & bus protocol verifier with ASCII counterexample waveforms"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+wave-assert = "wave_assert.cli:main"

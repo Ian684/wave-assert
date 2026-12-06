@@ -1,0 +1,31 @@
+{
+  "clock": "clk",
+  "reset_active_when": "rst_n == 0",
+  "assertions": [
+    {
+      "name": "ctrl_no_xz",
+      "kind": "no_x",
+      "signals": ["valid", "ready", "req", "ack"]
+    },
+    {
+      "name": "valid_data_stable_until_ready",
+      "kind": "stable_until",
+      "signals": ["valid", "data"],
+      "hold": "valid == 1 and ready == 0",
+      "release": "ready == 1"
+    },
+    {
+      "name": "req_ack_within_2_cycles",
+      "kind": "implies_next",
+      "trigger": "req == 1 and ack == 0",
+      "response": "ack == 1",
+      "min_cycles": 1,
+      "max_cycles": 2
+    },
+    {
+      "name": "no_spurious_ack_without_req",
+      "kind": "never",
+      "expr": "ack == 1 and req == 0"
+    }
+  ]
+}
